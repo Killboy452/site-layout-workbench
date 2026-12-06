@@ -1,0 +1,222 @@
+{
+  "projectId": "2768",
+  "footprint": {
+    "buildingM2": 13649.454545362381,
+    "bcrPercent": 45.770746613960746,
+    "farPercent": 135.38073774690668
+  },
+  "targets": {
+    "cars": 200,
+    "trucks": 20
+  },
+  "budget": {
+    "trialsPerArm": 6,
+    "candidateCount": 16
+  },
+  "method": {
+    "model": "LightGBM regression",
+    "trainingRows": 84,
+    "trainingProjects": [
+      "2830",
+      "2836"
+    ],
+    "trialDate": "2026-12-06"
+  },
+  "incumbent": {
+    "id": "incumbent",
+    "cars": 200,
+    "trucks": 20,
+    "routeM": 118.5,
+    "turns": 1,
+    "pavingM2": 2597.3,
+    "gates": 2,
+    "loopBays": 200
+  },
+  "reference": {
+    "id": "C09",
+    "cars": 200,
+    "trucks": 20,
+    "routeM": 100.5,
+    "turns": 1,
+    "pavingM2": 2706.0,
+    "gates": 2,
+    "loopBays": 0,
+    "note": {
+      "en": "The full-pool review found a shorter route after the two six-check results were locked.",
+      "ja": "各方式の6件の検証結果を確定した後、全候補の検証でさらに短い経路が見つかりました。"
+    }
+  },
+  "standard": {
+    "id": "C01",
+    "cars": 200,
+    "trucks": 20,
+    "routeM": 118.5,
+    "turns": 1,
+    "pavingM2": 2445.0,
+    "gates": 2,
+    "loopBays": 200
+  },
+  "learned": {
+    "id": "C01",
+    "cars": 200,
+    "trucks": 20,
+    "routeM": 118.5,
+    "turns": 1,
+    "pavingM2": 2445.0,
+    "gates": 2,
+    "loopBays": 200
+  },
+  "traces": {
+    "standard": [
+      {
+        "id": "C01",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C02",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C03",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C04",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C05",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C06",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      }
+    ],
+    "learned": [
+      {
+        "id": "C01",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C02",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C03",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C04",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C05",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      },
+      {
+        "id": "C06",
+        "cars": 200,
+        "trucks": 20,
+        "routeM": 118.5,
+        "turns": 1,
+        "pavingM2": 2445.0,
+        "gates": 2,
+        "loopBays": 200,
+        "status": "passed"
+      }
+    ]
+  },
+  "images": {
+    "standard": "assets/standard.webp",
+    "learned": "assets/learned.webp",
+    "reference": "assets/reference.webp",
+    "overlay": "assets/overlay.webp"
+  },
+  "overlayLegend": {
+    "standardColor": "#ffce62",
+    "learnedColor": "#50f3e0",
+    "sharedColor": "#ffffff"
+  },
+  "note": {
+    "en": "LightGBM and the gate-lead heuristic checked the same candidates in the same order.",
+    "ja": "LightGBM と直線進入距離を優先する従来方式は、同じ候補を同じ順序で検証しました。"
+  }
+}
