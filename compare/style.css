@@ -48,6 +48,7 @@ h3 { font-size: 1rem; line-height: 1.35; font-weight: 730; }
 .plan-card.learned { border-color: #307569; }
 .plan-header { display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 13px 15px; background: #111c28; border-bottom: 1px solid #2c3e50; }
 .learned .plan-header { background: #142925; border-bottom-color: #335e57; }
+.plan-ratios { font-size: .9rem; margin-top: 4px; font-weight: 680; font-variant-numeric: tabular-nums; }
 .plan-counts { color: #c6d5e4; font-size: .875rem; margin-top: 3px; font-variant-numeric: tabular-nums; }
 .plan-link { color: #d2e6f1; text-underline-offset: 3px; font-size: .875rem; white-space: nowrap; }
 .plan-viewport { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 11; }
@@ -66,6 +67,7 @@ h3 { font-size: 1rem; line-height: 1.35; font-weight: 730; }
 .metrics, .replay, .method { margin-top: 22px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); box-shadow: var(--shadow); }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 5px 15px; flex-wrap: wrap; padding: 14px 17px; }
 .section-heading p { color: var(--muted); font-size: .875rem; line-height: 1.4; }
+#ratio-limits { margin-top: 4px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 thead { background: #eef3f7; }
 th, td { padding: 10px 17px; text-align: end; border-top: 1px solid var(--line); }
@@ -73,8 +75,9 @@ th:first-child { text-align: start; width: 40%; }
 thead th { color: #34495c; font-size: .875rem; font-weight: 690; }
 tbody th { font-weight: 620; }
 td.delta { color: var(--muted); }
-td.delta.changed { color: #165c55; font-weight: 700; }
+td.delta.changed { color: var(--text); font-weight: 700; }
 .project-note { padding: 12px 17px 14px; border-top: 1px solid var(--line); line-height: 1.5; }
+.ratio-basis { margin: 0 17px 14px; color: var(--muted); font-size: .875rem; line-height: 1.4; }
 .replay summary { padding: 14px 17px; font-size: 1rem; font-weight: 710; cursor: pointer; }
 .replay[open] summary { border-bottom: 1px solid var(--line); }
 .replay-intro { padding: 13px 17px 0; color: var(--muted); line-height: 1.5; }
@@ -103,6 +106,7 @@ td.delta.changed { color: #165c55; font-weight: 700; }
   .plans-grid { gap: 10px; }
   .plan-header { padding: 10px; }
   .section-heading, .project-note, th, td { padding-inline: 11px; }
+  .ratio-basis { margin-inline: 11px; }
 }
 @media (max-width: 540px) {
   .wrap { width: calc(100% - 24px); }

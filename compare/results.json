@@ -18,8 +18,8 @@
         "2836"
       ],
       "note": {
-        "en": "Both layouts fit 200 cars and 20 trucks. The AI-guided layout shortens the longest car route by 17.0 m (14.3%) with a 3.0% smaller building footprint.",
-        "ja": "いずれも乗用車200台・トラック20台を確保しています。AI活用案は乗用車の最長動線が17.0 m（14.3%）短く、建築面積が3.0%小さくなりました。"
+        "en": "Both layouts fit 200 cars and 20 trucks. The AI-guided layout shortens the longest car route by 17 m and has 1,307 m² less estimated counted floor area.",
+        "ja": "いずれも乗用車200台・トラック20台を確保しています。AI支援案は乗用車の最長動線が17 m短く、容積率算定用の延べ面積は概算で1,307 m²少なくなりました。"
       },
       "standard": {
         "image": "assets/2768-standard.webp",
@@ -62,7 +62,10 @@
             "buildingM2": 11038.57
           }
         ],
-        "passCount": 4
+        "passCount": 4,
+        "bcrPercent": 48.203719817848636,
+        "farPercent": 142.67965735857032,
+        "floorAreaM2": 42548.99999970001
       },
       "learned": {
         "image": "assets/2768-learned.webp",
@@ -105,10 +108,17 @@
             "buildingM2": 13939.39
           }
         ],
-        "passCount": 5
+        "passCount": 5,
+        "bcrPercent": 46.74300103547942,
+        "farPercent": 138.29750101146269,
+        "floorAreaM2": 41242.18181788183
       },
       "winningAiDefaultRank": 17,
-      "winningAiTestOrder": 3
+      "winningAiTestOrder": 3,
+      "limits": {
+        "bcrPercent": 60.0,
+        "farPercent": 200.0
+      }
     },
     {
       "id": "2830",
@@ -118,8 +128,8 @@
         "2836"
       ],
       "note": {
-        "en": "The AI-guided layout adds 61 car spaces and keeps 10 truck spaces. The footprint is 12.3% smaller, the layout uses one additional gate, and parking is served without a loop.",
-        "ja": "AI活用案はトラック10台を維持し、乗用車の駐車区画を61台分増やしました。建築面積は12.3%小さく、出入口は1か所増え、駐車場はループのない動線です。"
+        "en": "The AI-guided layout adds 61 car spaces and keeps 10 truck spaces. It has 2,927 m² less estimated counted floor area, uses one additional gate, and loses the parking loop.",
+        "ja": "AI支援案はトラック10台を維持し、乗用車の駐車区画を61台分増やしました。容積率算定用の延べ面積は概算で2,927 m²少なく、出入口は1か所増え、駐車場の周回車路はなくなりました。"
       },
       "standard": {
         "image": "assets/2830-standard.webp",
@@ -162,7 +172,10 @@
             "buildingM2": 5627.8
           }
         ],
-        "passCount": 4
+        "passCount": 4,
+        "bcrPercent": 34.32853798602981,
+        "farPercent": 135.54446475015644,
+        "floorAreaM2": 23529.163635979658
       },
       "learned": {
         "image": "assets/2830-learned.webp",
@@ -205,10 +218,17 @@
             "buildingM2": 6261.39
           }
         ],
-        "passCount": 3
+        "passCount": 3,
+        "bcrPercent": 30.11275261923343,
+        "farPercent": 118.68132328297092,
+        "floorAreaM2": 20601.890908690923
       },
       "winningAiDefaultRank": 24,
-      "winningAiTestOrder": 3
+      "winningAiTestOrder": 3,
+      "limits": {
+        "bcrPercent": 70.0,
+        "farPercent": 280.0
+      }
     },
     {
       "id": "2836",
@@ -218,8 +238,8 @@
         "2830"
       ],
       "note": {
-        "en": "The AI-guided layout adds 73 car spaces and 3 truck spaces. The building footprint is 46.3% smaller, a substantial trade-off if building area is the priority.",
-        "ja": "AI活用案は乗用車73台分、トラック3台分の駐車区画を増やしました。建築面積は46.3%小さく、建物面積を優先する場合は大きなトレードオフになります。"
+        "en": "The AI-guided layout adds 73 car spaces and 3 truck spaces. FAR drops from 89.39% to 48.07%, with 8,975 m² less estimated counted floor area.",
+        "ja": "AI支援案は乗用車73台分とトラック3台分の駐車区画を増やしました。一方、容積率は89.39%から48.07%に下がり、容積率算定用の延べ面積は概算で8,975 m²減少しました。"
       },
       "standard": {
         "image": "assets/2836-standard.webp",
@@ -262,7 +282,10 @@
             "buildingM2": 9860.97
           }
         ],
-        "passCount": 5
+        "passCount": 5,
+        "bcrPercent": 45.400398712690496,
+        "farPercent": 89.386432784497,
+        "floorAreaM2": 19414.73320079275
       },
       "learned": {
         "image": "assets/2836-learned.webp",
@@ -305,10 +328,17 @@
             "buildingM2": 5976.9
           }
         ],
-        "passCount": 5
+        "passCount": 5,
+        "bcrPercent": 24.386333644014595,
+        "farPercent": 48.065484967587196,
+        "floorAreaM2": 10439.82333495994
       },
       "winningAiDefaultRank": 38,
-      "winningAiTestOrder": 5
+      "winningAiTestOrder": 5,
+      "limits": {
+        "bcrPercent": 60.0,
+        "farPercent": 200.0
+      }
     }
   ]
 }

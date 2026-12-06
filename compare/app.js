@@ -7,7 +7,7 @@ const copy = {
     language: "Language",
     recorded: "Recorded pilot",
     title: "Baseline vs AI-guided layouts",
-    intro: "Compare layouts with and without AI on three sites using the same inputs, configured search budgets, and geometry checks.",
+    intro: "Compare building coverage, floor area, and circulation with and without AI on three sites under the same search settings.",
     projects: "Projects",
     project: "Project {id}",
     loading: "Loading the saved comparison…",
@@ -19,6 +19,7 @@ const copy = {
     fullPlan: "Full plan",
     planAlt: "{method} site plan for Project {id}",
     fullPlanLabel: "Open the full {method} plan for Project {id} in a new tab",
+    planRatios: "BCR {bcr} · FAR {far}",
     planCounts: "{cars} car spaces · {trucks} truck spaces",
     imageUnavailable: "Plan image unavailable",
     legend: "Plan legend",
@@ -34,6 +35,12 @@ const copy = {
     metricCaption: "Comparison of recorded layout measures",
     metric: "Measure",
     change: "Change",
+    bcrPercent: "Building coverage (BCR)",
+    farPercent: "Floor area ratio (FAR)",
+    floorAreaM2: "Estimated counted floor area (m²)",
+    ratioLimits: "Configured limits · BCR {bcr} · FAR {far}",
+    percentagePoints: "{value} pp",
+    ratioBasis: "FAR uses the pilot’s estimated counted floor area. Formal compliance requires an area review.",
     cars: "Car spaces",
     trucks: "Truck spaces",
     buildingM2: "Building footprint (m²)",
@@ -72,7 +79,7 @@ const copy = {
     language: "表示言語",
     recorded: "記録済みのパイロット比較",
     title: "従来探索と AI 支援探索の配置比較",
-    intro: "同じ敷地データ、設定した探索時間、形状の検証ルールを使い、3 案件で AI の有無による配置結果を比較します。",
+    intro: "同じ探索条件のもと、3 案件で AI の有無による建ぺい率、床面積、車両動線の違いを比較します。",
     projects: "案件",
     project: "案件 {id}",
     loading: "保存済みの比較結果を読み込み中…",
@@ -84,6 +91,7 @@ const copy = {
     fullPlan: "図面を拡大",
     planAlt: "案件 {id} の{method}による配置図",
     fullPlanLabel: "案件 {id} の{method}による配置図を新しいタブで表示",
+    planRatios: "建ぺい率 {bcr}・容積率 {far}",
     planCounts: "乗用車 {cars} 台・トラック {trucks} 台",
     imageUnavailable: "配置図を表示できません",
     legend: "配置図の凡例",
@@ -99,6 +107,12 @@ const copy = {
     metricCaption: "保存済みの配置指標の比較",
     metric: "指標",
     change: "差",
+    bcrPercent: "建ぺい率（BCR）",
+    farPercent: "容積率（FAR）",
+    floorAreaM2: "容積率算定用の延べ面積（概算、m²）",
+    ratioLimits: "設定上限・建ぺい率 {bcr}・容積率 {far}",
+    percentagePoints: "{value} ポイント",
+    ratioBasis: "容積率はパイロットの概算床面積に基づきます。法規適合の確認には床面積の審査が必要です。",
     cars: "乗用車駐車台数",
     trucks: "トラック駐車台数",
     buildingM2: "建築面積（m²）",
@@ -136,7 +150,8 @@ const copy = {
 const projectIds = ["2768", "2830", "2836"];
 const arms = ["standard", "learned"];
 const measures = [
-  ["cars", 0], ["trucks", 0], ["buildingM2", 0], ["routeM", 1],
+  ["bcrPercent", 2, "%"], ["farPercent", 2, "%"], ["buildingM2", 0], ["floorAreaM2", 0],
+  ["cars", 0], ["trucks", 0], ["routeM", 1],
   ["gates", 0], ["loopBays", 0], ["pavingM2", 0], ["passCount", 0],
 ];
 const byId = (id) => document.getElementById(id);
@@ -152,6 +167,10 @@ function format(value, digits = 0, signed = false) {
   return Number.isFinite(value)
     ? new Intl.NumberFormat(locale, { maximumFractionDigits: digits, signDisplay: signed ? "exceptZero" : "auto" }).format(value)
     : "—";
+}
+
+function percent(value, digits = 2) {
+  return Number.isFinite(value) ? `${format(value, digits)}%` : format(value);
 }
 
 function node(tag, text, className) {
@@ -192,6 +211,7 @@ function paintPlan(arm, result) {
   const link = byId(arm + "-link");
   const message = byId(arm + "-error");
   const name = t(arm);
+  byId(arm + "-ratios").textContent = t("planRatios", { bcr: percent(result.bcrPercent), far: percent(result.farPercent) });
   byId(arm + "-counts").textContent = t("planCounts", { cars: format(result.cars), trucks: format(result.trucks) });
   image.alt = t("planAlt", { method: name, id: projectId });
   link.setAttribute("aria-label", t("fullPlanLabel", { method: name, id: projectId }));
@@ -215,7 +235,10 @@ function paintPlan(arm, result) {
 }
 
 function paintMeasures(project) {
-  const rows = measures.map(([key, digits]) => {
+  byId("ratio-limits").textContent = t("ratioLimits", {
+    bcr: percent(project.limits?.bcrPercent), far: percent(project.limits?.farPercent),
+  });
+  const rows = measures.map(([key, digits, unit]) => {
     const row = node("tr");
     const label = node("th", t(key));
     label.scope = "row";
@@ -224,8 +247,11 @@ function paintMeasures(project) {
     const difference = Number.isFinite(standard) && Number.isFinite(learned)
       ? Number((Number(learned.toFixed(digits)) - Number(standard.toFixed(digits))).toFixed(digits))
       : null;
-    const delta = node("td", format(difference, digits, true), Number.isFinite(difference) && difference !== 0 ? "delta changed" : "delta");
-    row.append(label, node("td", format(standard, digits)), node("td", format(learned, digits)), delta);
+    const deltaText = format(difference, digits, true);
+    const delta = node("td", unit && difference !== null ? t("percentagePoints", { value: deltaText }) : deltaText,
+      Number.isFinite(difference) && difference !== 0 ? "delta changed" : "delta");
+    const display = (value) => unit ? percent(value, digits) : format(value, digits);
+    row.append(label, node("td", display(standard)), node("td", display(learned)), delta);
     return row;
   });
   byId("metric-rows").replaceChildren(...rows);
@@ -333,7 +359,7 @@ async function load() {
   loadStatus = "loading";
   render();
   try {
-    const response = await fetch("./results.json");
+    const response = await fetch("./results.json?v=2");
     if (!response.ok) throw new Error("Could not read comparison results");
     const data = await response.json();
     if (!Array.isArray(data.projects) || !projectIds.every((id) => data.projects.some(

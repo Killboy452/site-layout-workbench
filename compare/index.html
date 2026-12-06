@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Compare baseline and AI-guided site layouts from a recorded three-project pilot.">
   <title>Site layout comparison</title>
-  <link rel="stylesheet" href="./style.css">
-  <script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2">
+  <script src="./app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">Skip to comparison</a>
@@ -44,7 +44,7 @@
         <div class="plans-grid">
           <figure class="plan-card">
             <figcaption class="plan-header">
-              <div><h3 data-t="standard">Baseline</h3><p id="standard-counts" class="plan-counts"></p></div>
+              <div><h3 data-t="standard">Baseline</h3><p id="standard-ratios" class="plan-ratios"></p><p id="standard-counts" class="plan-counts"></p></div>
               <a id="standard-link" class="plan-link" data-t="fullPlan" target="_blank" rel="noopener">Full plan</a>
             </figcaption>
             <div class="plan-viewport">
@@ -54,7 +54,7 @@
           </figure>
           <figure class="plan-card learned">
             <figcaption class="plan-header">
-              <div><h3 data-t="learned">AI-guided</h3><p id="learned-counts" class="plan-counts"></p></div>
+              <div><h3 data-t="learned">AI-guided</h3><p id="learned-ratios" class="plan-ratios"></p><p id="learned-counts" class="plan-counts"></p></div>
               <a id="learned-link" class="plan-link" data-t="fullPlan" target="_blank" rel="noopener">Full plan</a>
             </figcaption>
             <div class="plan-viewport">
@@ -76,7 +76,7 @@
 
       <section class="metrics" aria-labelledby="metrics-title">
         <div class="section-heading">
-          <h2 id="metrics-title" data-t="metrics">Measured results</h2>
+          <div><h2 id="metrics-title" data-t="metrics">Measured results</h2><p id="ratio-limits"></p></div>
           <p data-t="deltaNote">Change = AI-guided minus baseline.</p>
         </div>
         <table>
@@ -90,6 +90,7 @@
           <tbody id="metric-rows"></tbody>
         </table>
         <p id="project-note" class="project-note" hidden></p>
+        <p class="ratio-basis" data-t="ratioBasis">FAR uses the pilot’s estimated counted floor area. Formal compliance requires an area review.</p>
       </section>
 
       <details id="replay" class="replay" hidden>
