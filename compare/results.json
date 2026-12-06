@@ -1,0 +1,314 @@
+{
+  "budget": {
+    "trialsPerArm": 6,
+    "secondsPerTrial": 10.0,
+    "refinementSeconds": 12.0
+  },
+  "method": {
+    "model": "LightGBM LambdaRank",
+    "trainingRows": 84,
+    "trialDate": "2026-12-05"
+  },
+  "projects": [
+    {
+      "id": "2768",
+      "candidateCount": 74,
+      "trainingProjects": [
+        "2830",
+        "2836"
+      ],
+      "note": {
+        "en": "Both layouts fit 200 cars and 20 trucks. The AI-guided layout shortens the longest car route by 17.0 m (14.3%) with a 3.0% smaller building footprint.",
+        "ja": "いずれも乗用車200台・トラック20台を確保しています。AI活用案は乗用車の最長動線が17.0 m（14.3%）短く、建築面積が3.0%小さくなりました。"
+      },
+      "standard": {
+        "image": "assets/2768-standard.webp",
+        "cars": 200,
+        "trucks": 20,
+        "buildingM2": 14375.0,
+        "routeM": 118.5,
+        "gates": 2,
+        "loopBays": 200,
+        "pavingM2": 2445.0,
+        "sequence": [
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 11038.57
+          },
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 14375.0
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 12950.15
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 11038.57
+          }
+        ],
+        "passCount": 4
+      },
+      "learned": {
+        "image": "assets/2768-learned.webp",
+        "cars": 200,
+        "trucks": 20,
+        "buildingM2": 13939.39,
+        "routeM": 101.5,
+        "gates": 2,
+        "loopBays": 200,
+        "pavingM2": 2571.27,
+        "sequence": [
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 13939.39
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 13939.39
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 13939.39
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 13939.39
+          },
+          {
+            "status": "passed",
+            "cars": 200,
+            "buildingM2": 13939.39
+          }
+        ],
+        "passCount": 5
+      },
+      "winningAiDefaultRank": 17,
+      "winningAiTestOrder": 3
+    },
+    {
+      "id": "2830",
+      "candidateCount": 71,
+      "trainingProjects": [
+        "2768",
+        "2836"
+      ],
+      "note": {
+        "en": "The AI-guided layout adds 61 car spaces and keeps 10 truck spaces. The footprint is 12.3% smaller, the layout uses one additional gate, and parking is served without a loop.",
+        "ja": "AI活用案はトラック10台を維持し、乗用車の駐車区画を61台分増やしました。建築面積は12.3%小さく、出入口は1か所増え、駐車場はループのない動線です。"
+      },
+      "standard": {
+        "image": "assets/2830-standard.webp",
+        "cars": 98,
+        "trucks": 10,
+        "buildingM2": 5959.09,
+        "routeM": 98.13,
+        "gates": 2,
+        "loopBays": 72,
+        "pavingM2": 1185.23,
+        "sequence": [
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 37,
+            "buildingM2": 5703.33
+          },
+          {
+            "status": "passed",
+            "cars": 83,
+            "buildingM2": 5959.09
+          },
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 65,
+            "buildingM2": 5627.8
+          },
+          {
+            "status": "passed",
+            "cars": 65,
+            "buildingM2": 5627.8
+          }
+        ],
+        "passCount": 4
+      },
+      "learned": {
+        "image": "assets/2830-learned.webp",
+        "cars": 159,
+        "trucks": 10,
+        "buildingM2": 5227.27,
+        "routeM": 94.5,
+        "gates": 3,
+        "loopBays": 0,
+        "pavingM2": 2401.69,
+        "sequence": [
+          {
+            "status": "passed",
+            "cars": 46,
+            "buildingM2": 5463.48
+          },
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 140,
+            "buildingM2": 5227.27
+          },
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 16,
+            "buildingM2": 6261.39
+          }
+        ],
+        "passCount": 3
+      },
+      "winningAiDefaultRank": 24,
+      "winningAiTestOrder": 3
+    },
+    {
+      "id": "2836",
+      "candidateCount": 77,
+      "trainingProjects": [
+        "2768",
+        "2830"
+      ],
+      "note": {
+        "en": "The AI-guided layout adds 73 car spaces and 3 truck spaces. The building footprint is 46.3% smaller, a substantial trade-off if building area is the priority.",
+        "ja": "AI活用案は乗用車73台分、トラック3台分の駐車区画を増やしました。建築面積は46.3%小さく、建物面積を優先する場合は大きなトレードオフになります。"
+      },
+      "standard": {
+        "image": "assets/2836-standard.webp",
+        "cars": 94,
+        "trucks": 32,
+        "buildingM2": 9860.97,
+        "routeM": 103.25,
+        "gates": 2,
+        "loopBays": 68,
+        "pavingM2": 1119.0,
+        "sequence": [
+          {
+            "status": "passed",
+            "cars": 66,
+            "buildingM2": 9758.36
+          },
+          {
+            "status": "passed",
+            "cars": 27,
+            "buildingM2": 8340.48
+          },
+          {
+            "status": "passed",
+            "cars": 59,
+            "buildingM2": 9550.87
+          },
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 49,
+            "buildingM2": 8340.48
+          },
+          {
+            "status": "passed",
+            "cars": 75,
+            "buildingM2": 9860.97
+          }
+        ],
+        "passCount": 5
+      },
+      "learned": {
+        "image": "assets/2836-learned.webp",
+        "cars": 167,
+        "trucks": 35,
+        "buildingM2": 5296.71,
+        "routeM": 88.03,
+        "gates": 2,
+        "loopBays": 167,
+        "pavingM2": 1647.63,
+        "sequence": [
+          {
+            "status": "passed",
+            "cars": 57,
+            "buildingM2": 5791.28
+          },
+          {
+            "status": "passed",
+            "cars": 77,
+            "buildingM2": 7130.34
+          },
+          {
+            "status": "rejected",
+            "cars": null,
+            "buildingM2": null
+          },
+          {
+            "status": "passed",
+            "cars": 90,
+            "buildingM2": 8281.46
+          },
+          {
+            "status": "passed",
+            "cars": 167,
+            "buildingM2": 5296.71
+          },
+          {
+            "status": "passed",
+            "cars": 100,
+            "buildingM2": 5976.9
+          }
+        ],
+        "passCount": 5
+      },
+      "winningAiDefaultRank": 38,
+      "winningAiTestOrder": 5
+    }
+  ]
+}

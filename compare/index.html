@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Compare baseline and AI-guided site layouts from a recorded three-project pilot.">
+  <title>Site layout comparison</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Skip to comparison</a>
+  <header class="top-bar">
+    <div class="wrap top-inner">
+      <a class="home-link" href="../" data-home data-t="generator">Site layout generator</a>
+      <nav class="languages" aria-label="Language" data-label="language">
+        <a data-lang="en" href="?lang=en&amp;project=2768" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a data-lang="ja" href="?lang=ja&amp;project=2768" lang="ja" hreflang="ja">日本語</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="intro">
+      <p class="scope"><span data-t="recorded">Recorded pilot</span><time id="trial-date" hidden></time></p>
+      <h1 data-t="title">Baseline vs AI-guided layouts</h1>
+      <p class="lead" data-t="intro">Compare layouts with and without AI on three sites using the same inputs, configured search budgets, and geometry checks.</p>
+    </div>
+
+    <nav class="projects" aria-label="Projects" data-label="projects">
+      <span class="projects-label" data-t="projects">Projects</span>
+      <a href="?lang=en&amp;project=2768" data-project="2768" aria-current="page">Project 2768</a>
+      <a href="?lang=en&amp;project=2830" data-project="2830">Project 2830</a>
+      <a href="?lang=en&amp;project=2836" data-project="2836">Project 2836</a>
+    </nav>
+
+    <p id="data-status" class="data-status" role="status" data-t="loading">Loading the saved comparison…</p>
+    <button id="retry" class="retry" type="button" data-t="retry" hidden>Retry</button>
+
+    <div id="comparison" hidden>
+      <section class="plans" aria-labelledby="plans-title">
+        <h2 id="plans-title" class="visually-hidden" data-t="plans">Site plans</h2>
+        <div class="plans-grid">
+          <figure class="plan-card">
+            <figcaption class="plan-header">
+              <div><h3 data-t="standard">Baseline</h3><p id="standard-counts" class="plan-counts"></p></div>
+              <a id="standard-link" class="plan-link" data-t="fullPlan" target="_blank" rel="noopener">Full plan</a>
+            </figcaption>
+            <div class="plan-viewport">
+              <img id="standard-plan" decoding="async" alt="">
+              <p id="standard-error" class="plan-unavailable" data-t="imageUnavailable" hidden>Plan image unavailable</p>
+            </div>
+          </figure>
+          <figure class="plan-card learned">
+            <figcaption class="plan-header">
+              <div><h3 data-t="learned">AI-guided</h3><p id="learned-counts" class="plan-counts"></p></div>
+              <a id="learned-link" class="plan-link" data-t="fullPlan" target="_blank" rel="noopener">Full plan</a>
+            </figcaption>
+            <div class="plan-viewport">
+              <img id="learned-plan" decoding="async" alt="">
+              <p id="learned-error" class="plan-unavailable" data-t="imageUnavailable" hidden>Plan image unavailable</p>
+            </div>
+          </figure>
+        </div>
+        <ul class="legend" aria-label="Plan legend" data-label="legend">
+          <li><span class="swatch building"></span><span data-t="building">Building</span></li>
+          <li><span class="swatch available"></span><span data-t="available">Available site area</span></li>
+          <li><span class="swatch berth"></span><span data-t="berth">Loading berth</span></li>
+          <li><span class="swatch road"></span><span data-t="road">Internal road</span></li>
+          <li><span class="swatch parking"></span><span data-t="parking">Parking</span></li>
+          <li><span class="swatch gate"></span><span data-t="gate">Gate</span></li>
+          <li><span class="swatch external"></span><span data-t="external">External road</span></li>
+        </ul>
+      </section>
+
+      <section class="metrics" aria-labelledby="metrics-title">
+        <div class="section-heading">
+          <h2 id="metrics-title" data-t="metrics">Measured results</h2>
+          <p data-t="deltaNote">Change = AI-guided minus baseline.</p>
+        </div>
+        <table>
+          <caption class="visually-hidden" data-t="metricCaption">Comparison of recorded layout measures</caption>
+          <thead><tr>
+            <th scope="col" data-t="metric">Measure</th>
+            <th scope="col" data-t="standard">Baseline</th>
+            <th scope="col" data-t="learned">AI-guided</th>
+            <th scope="col" data-t="change">Change</th>
+          </tr></thead>
+          <tbody id="metric-rows"></tbody>
+        </table>
+        <p id="project-note" class="project-note" hidden></p>
+      </section>
+
+      <details id="replay" class="replay" hidden>
+        <summary data-t="replay">Recorded trial replay</summary>
+        <p class="replay-intro" data-t="replayIntro">Reveal the saved attempts in their original order. The plans above show the selected layouts after refinement.</p>
+        <div class="replay-control">
+          <label for="replay-step" data-t="reveal">Trials to show</label>
+          <input id="replay-step" type="range" min="1" max="1" value="1" step="1">
+          <output id="replay-count" for="replay-step"></output>
+        </div>
+        <div class="replay-grid">
+          <section aria-labelledby="replay-standard-title">
+            <h3 id="replay-standard-title" data-t="standard">Baseline</h3>
+            <ol id="standard-trials"></ol>
+          </section>
+          <section aria-labelledby="replay-learned-title">
+            <h3 id="replay-learned-title" data-t="learned">AI-guided</h3>
+            <ol id="learned-trials"></ol>
+          </section>
+        </div>
+      </details>
+
+      <section class="method" aria-labelledby="method-title">
+        <h2 id="method-title" data-t="method">How the searches were compared</h2>
+        <dl id="budgets" class="budgets" hidden></dl>
+        <p id="ordering-detail" class="ordering-detail" hidden></p>
+        <div class="method-grid">
+          <div><h3 data-t="searchOrder">Search order</h3><p data-t="searchOrderBody">The baseline uses the existing footprint order. The AI model changes only which footprints are tried first. Both use the same engine to generate and check loading, roads, gates, and parking.</p><p id="model-detail" hidden></p><p id="training-detail" hidden></p></div>
+          <div><h3 data-t="tradeoffs">Tradeoffs and scope</h3><p data-t="tradeoffsBody">Read parking counts alongside building area, paving, and circulation. This small controlled pilot uses a narrower search than the live generator. Designer approval and truck swept-path validation were outside its scope.</p></div>
+        </div>
+      </section>
+    </div>
+    <noscript><p class="data-status">Enable JavaScript to see the saved comparison.／保存済みの比較結果を表示するには JavaScript を有効にしてください。</p></noscript>
+  </main>
+</body>
+</html>
