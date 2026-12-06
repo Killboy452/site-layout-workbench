@@ -9,6 +9,7 @@ const copy = {
     title: "Baseline vs AI-guided layouts",
     intro: "Compare building coverage, floor area, and circulation with and without AI on three sites under the same search settings.",
     fixedPilot: "View the fixed-footprint test for Project 2768",
+    refinePilot: "View the parking refinement example for Project 2830",
     projects: "Projects",
     project: "Project {id}",
     loading: "Loading the saved comparison…",
@@ -82,6 +83,7 @@ const copy = {
     title: "従来探索と AI 支援探索の配置比較",
     intro: "同じ探索条件のもと、3 案件で AI の有無による建ぺい率、床面積、車両動線の違いを比較します。",
     fixedPilot: "案件2768の建物形状を固定した比較を見る",
+    refinePilot: "案件2830の駐車場改善例を見る",
     projects: "案件",
     project: "案件 {id}",
     loading: "保存済みの比較結果を読み込み中…",
@@ -201,6 +203,8 @@ function paintNavigation() {
   document.querySelector("[data-home]").href = "../" + query(locale, projectId);
   const fixedLink = document.querySelector("[data-fixed-link]");
   if (fixedLink) fixedLink.href = "./fixed/?lang=" + locale;
+  const refineLink = document.querySelector("[data-refine-link]");
+  if (refineLink) refineLink.href = "./refine/?lang=" + locale;
   for (const link of navigation) {
     const { lang, project } = link.dataset;
     link.href = query(lang || locale, project || projectId);

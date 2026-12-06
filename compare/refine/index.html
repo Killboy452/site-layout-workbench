@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="A recorded worked example of AI-assisted parking refinement on a fixed site plan.">
+  <title>AI-assisted plan refinement</title>
+  <link rel="stylesheet" href="../style.css?v=2">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-t="skip">Skip to comparison</a>
+  <header class="top-bar">
+    <div class="wrap top-inner">
+      <a id="back-link" class="home-link" href="../?lang=en&amp;project=2830" data-t="back">All project comparisons</a>
+      <nav class="languages" aria-label="Language" data-label="language">
+        <a data-lang="en" href="?lang=en" lang="en" hreflang="en" aria-current="page">EN</a>
+        <a data-lang="ja" href="?lang=ja" lang="ja" hreflang="ja">日本語</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap worked">
+    <section class="intro" aria-labelledby="title">
+      <p class="scope"><span id="scope-label" data-t="recorded">Recorded worked example · Project 2830</span><time id="trial-date" hidden></time></p>
+      <h1 id="title" data-t="title">AI-assisted plan refinement</h1>
+      <p class="lead" data-t="intro">See how the car-only access and parking aisles in one pocket were reconsidered on an existing layout.</p>
+    </section>
+
+    <p id="data-status" class="data-status" role="status" data-t="loading">Loading the saved comparison…</p>
+    <button id="retry" class="retry" type="button" data-t="retry" hidden>Retry</button>
+
+    <div id="comparison" hidden>
+      <section aria-labelledby="plans-title">
+        <h2 id="plans-title" class="visually-hidden" data-t="plans">Plans before and after refinement</h2>
+        <div class="plans-grid">
+          <figure class="plan-card">
+            <figcaption class="plan-header">
+              <div><h3 data-t="original">Existing plan</h3><p id="original-summary" class="plan-counts" hidden></p></div>
+              <a id="original-link" class="plan-link" data-t="fullPlan" target="_blank" rel="noopener" hidden>Full plan</a>
+            </figcaption>
+            <div class="plan-viewport">
+              <img id="original-plan" decoding="async" alt="" hidden>
+              <p id="original-status" class="plan-unavailable" hidden></p>
+            </div>
+          </figure>
+          <figure class="plan-card learned">
+            <figcaption class="plan-header">
+              <div><h3 data-t="refined">AI-assisted result</h3><p id="refined-summary" class="plan-counts" hidden></p></div>
+              <a id="refined-link" class="plan-link" data-t="fullPlan" target="_blank" rel="noopener" hidden>Full plan</a>
+            </figcaption>
+            <div class="plan-viewport">
+              <img id="refined-plan" decoding="async" alt="" hidden>
+              <p id="refined-status" class="plan-unavailable" hidden></p>
+            </div>
+          </figure>
+        </div>
+        <ul class="legend" aria-label="Plan legend" data-label="legend">
+          <li><span class="swatch building"></span><span data-t="building">Building</span></li>
+          <li><span class="swatch berth"></span><span data-t="berth">Loading berth</span></li>
+          <li><span class="swatch road"></span><span data-t="road">Internal road</span></li>
+          <li><span class="swatch parking"></span><span data-t="parking">Parking</span></li>
+          <li><span class="swatch gate"></span><span data-t="gate">Gate</span></li>
+          <li><span class="swatch available"></span><span data-t="available">Available site area</span></li>
+          <li><span class="swatch pocket-outline"></span><span data-t="pocketOutline">Parking pocket considered</span></li>
+        </ul>
+      </section>
+
+      <section class="metrics worked-metrics" aria-labelledby="metrics-title">
+        <div class="section-heading">
+          <h2 id="metrics-title" data-t="metrics">Recorded scorecard</h2>
+          <p id="check-summary" hidden></p>
+        </div>
+        <table>
+          <caption class="visually-hidden" data-t="tableCaption">Existing plan, matched standard result, and AI-assisted result</caption>
+          <thead><tr>
+            <th scope="col" data-t="measure">Measure</th>
+            <th scope="col" data-t="original">Existing plan</th>
+            <th scope="col" data-t="standard">Matched standard</th>
+            <th scope="col" data-t="refined">AI-assisted result</th>
+          </tr></thead>
+          <tbody id="metric-rows"></tbody>
+        </table>
+        <p id="tie-note" class="project-note tie-note" data-t="tie" hidden>The matched standard and AI-assisted results have the same recorded measures.</p>
+        <p id="order-result" class="project-note order-result" hidden></p>
+        <p id="project-note" class="project-note" hidden></p>
+      </section>
+
+      <section class="method worked-method" aria-labelledby="method-title">
+        <h2 id="method-title" data-t="method">How the example was tested</h2>
+        <div class="method-grid">
+          <div>
+            <h3 data-t="fixedTitle">Fixed geometry</h3>
+            <p id="fixed-detail"></p>
+          </div>
+          <div>
+            <h3 data-t="checkTitle">Matched check budget</h3>
+            <p id="method-detail"></p>
+            <p id="extra-detail" hidden></p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <noscript><p class="data-status">Enable JavaScript to see the worked example.／比較結果を表示するには JavaScript を有効にしてください。</p></noscript>
+  </main>
+</body>
+</html>

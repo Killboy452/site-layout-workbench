@@ -1,0 +1,149 @@
+{
+  "projectId": "2830",
+  "original": {
+    "pocketCars": 55,
+    "loopBays": 55,
+    "routeM": 52.85,
+    "turns": 1,
+    "pavingM2": 803.38,
+    "gateWidthM": 8.99999999999998,
+    "cars": 102,
+    "trucks": 10,
+    "buildingM2": 6289.529496203062,
+    "bcrPercent": 36.23209572096931,
+    "farPercent": 142.27385209293305,
+    "gates": 3
+  },
+  "refined": {
+    "pocketCars": 63,
+    "loopBays": 63,
+    "routeM": 55.39,
+    "turns": 1,
+    "pavingM2": 864.38,
+    "gateWidthM": 9.000000000000007,
+    "cars": 110,
+    "trucks": 10,
+    "buildingM2": 6289.529496203062,
+    "bcrPercent": 36.23209572096931,
+    "farPercent": 142.27385209293305,
+    "gates": 3
+  },
+  "standard": {
+    "pocketCars": 55,
+    "loopBays": 55,
+    "routeM": 52.85,
+    "turns": 1,
+    "pavingM2": 803.38,
+    "gateWidthM": 8.99999999999998,
+    "cars": 102,
+    "trucks": 10,
+    "buildingM2": 6289.529496203062,
+    "bcrPercent": 36.23209572096931,
+    "farPercent": 142.27385209293305,
+    "gates": 3
+  },
+  "budget": {
+    "checksPerArm": 7,
+    "candidateCount": 91
+  },
+  "method": {
+    "model": "Bayesian optimization",
+    "trialDate": "2026-12-06",
+    "checkFirstImprovement": {
+      "standard": 40,
+      "learned": 7
+    },
+    "summary": {
+      "en": "The standard queue alternates frontages and prioritizes clear straight access on each frontage. The Bayesian model used only results revealed by earlier checks to choose the next opening.",
+      "ja": "従来方式は接道面を順に切り替え、各接道面では直線進入距離が長い出入口を優先します。ベイズモデルはそれまでに確認した結果だけを使って次の候補を選びました。"
+    },
+    "note": {
+      "en": "The first three openings were shared. Native packing and geometry checks reproduced all nine distinct results in the matched seven-check comparison. This is one worked example on an existing site.",
+      "ja": "最初の3件は両方式で共通です。各方式7件の比較に含まれる重複を除いた9件は、既存の配置生成と形状検証で全結果を再現しました。既存敷地1件の適用例です。"
+    }
+  },
+  "traces": {
+    "standard": [
+      {
+        "gate": "car-E7-R1-F1-G19",
+        "pocketCars": 55,
+        "cars": 102
+      },
+      {
+        "gate": "car-E8-R1-F1-G14",
+        "pocketCars": 20,
+        "cars": 67
+      },
+      {
+        "gate": "car-pocket-P001-E9-R1-4.50000",
+        "pocketCars": 55,
+        "cars": 102
+      },
+      {
+        "gate": "car-layout-a51173be71ff64c5409c",
+        "pocketCars": 47,
+        "cars": 94
+      },
+      {
+        "gate": "car-E8-R1-F1-G13",
+        "pocketCars": 26,
+        "cars": 73
+      },
+      {
+        "gate": "car-E9-R1-F1-G2",
+        "pocketCars": 55,
+        "cars": 102
+      },
+      {
+        "gate": "car-E7-R1-F1-G18",
+        "pocketCars": 47,
+        "cars": 94
+      }
+    ],
+    "learned": [
+      {
+        "gate": "car-E7-R1-F1-G19",
+        "pocketCars": 55,
+        "cars": 102
+      },
+      {
+        "gate": "car-E8-R1-F1-G14",
+        "pocketCars": 20,
+        "cars": 67
+      },
+      {
+        "gate": "car-pocket-P001-E9-R1-4.50000",
+        "pocketCars": 55,
+        "cars": 102
+      },
+      {
+        "gate": "car-E9-R1-F1-G2",
+        "pocketCars": 55,
+        "cars": 102
+      },
+      {
+        "gate": "car-layout-1414b06d86d2801f3052",
+        "pocketCars": 47,
+        "cars": 94
+      },
+      {
+        "gate": "car-layout-a51173be71ff64c5409c",
+        "pocketCars": 47,
+        "cars": 94
+      },
+      {
+        "gate": "car-E7-R1-F1-G20",
+        "pocketCars": 63,
+        "cars": 110
+      }
+    ]
+  },
+  "images": {
+    "before": "assets/before.webp",
+    "after": "assets/after.webp"
+  },
+  "note": {
+    "en": "The outlined pocket is the only change. Moving the car-only gate and repacking the 6 m parking loop added eight spaces. The longest route within the pocket increased by 2.54 m and passenger paving increased by 61 m².",
+    "ja": "白い破線で囲った区画だけを変更しました。乗用車専用出入口を移動し、幅6 mの周回車路を再配置して、駐車区画を8台分増やしました。区画内の最長経路は2.54 m、舗装面積は61 m²増加しました。"
+  }
+}
