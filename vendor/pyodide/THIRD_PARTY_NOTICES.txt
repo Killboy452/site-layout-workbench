@@ -1,0 +1,26 @@
+The browser layout engine uses an unmodified subset of the Pyodide 0.29.5 release.
+
+Pyodide 0.29.5 (MPL-2.0)
+    Source: https://github.com/pyodide/pyodide/tree/0.29.5
+    Release assets: https://cdn.jsdelivr.net/pyodide/v0.29.5/full/
+    See LICENSE.pyodide.txt.
+
+CPython 3.13.2 (PSF License)
+    Source: https://github.com/python/cpython/tree/v3.13.2
+    See LICENSE.python.txt.
+
+NumPy 2.2.5 (BSD-3-Clause)
+    Source: https://github.com/numpy/numpy/tree/v2.2.5
+    See LICENSE.numpy.txt. Additional notices are embedded in the wheel.
+
+Shapely 2.0.7 (BSD-3-Clause)
+    Source: https://github.com/shapely/shapely/tree/2.0.7
+    See LICENSE.shapely.txt and the wheel.
+
+GEOS 3.12.1 (LGPL-2.1)
+    Source: https://github.com/libgeos/geos/tree/3.12.1
+    Pyodide build: https://github.com/pyodide/pyodide/tree/0.29.5/packages/geos
+    See LICENSE.geos.txt.
+
+Source and license information for all components in Pyodide:
+    https://github.com/pyodide/pyodide/tree/0.29.5

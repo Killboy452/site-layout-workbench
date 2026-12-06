@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Generate layouts for projects 2768, 2830, and 2836 or your own site JSON.">
+  <title>Layout Lab — Site planning workbench</title>
+  <link rel="icon" href="./layout-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=9">
+  <script src="./app.js?v=9" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="./layout-mark.svg" alt="" width="35" height="35">
+        <div><strong data-t="brand">Layout Lab</strong><span data-t="brandNote">Site planning workbench</span></div>
+      </div>
+      <nav class="languages" aria-label="Language" data-label="language">
+        <a id="lang-en" href="?lang=en" lang="en" hreflang="en">EN</a>
+        <a id="lang-ja" href="?lang=ja" lang="ja" hreflang="ja">日本語</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="page-intro">
+      <h1 data-t="heading">Site layout generator</h1>
+      <p data-t="description">Choose a project or paste site JSON, set the widths and search time, and generate site layouts.</p>
+    </div>
+    <nav class="project-library card" aria-labelledby="projects-title">
+      <h2 id="projects-title" data-t="projectsTitle">Projects</h2>
+      <ul class="project-grid">
+        <li>
+          <a class="project-link" data-project="2768" href="?lang=en&amp;project=2768"><span data-t="project">Project</span> 2768</a>
+          <a class="project-json" data-download-project="2768" href="./projects/2768-site.json" download="2768-site.json" data-t="downloadJson">Download JSON</a>
+        </li>
+        <li>
+          <a class="project-link" data-project="2830" href="?lang=en&amp;project=2830"><span data-t="project">Project</span> 2830</a>
+          <a class="project-json" data-download-project="2830" href="./projects/2830-site.json" download="2830-site.json" data-t="downloadJson">Download JSON</a>
+        </li>
+        <li>
+          <a class="project-link" data-project="2836" href="?lang=en&amp;project=2836"><span data-t="project">Project</span> 2836</a>
+          <a class="project-json" data-download-project="2836" href="./projects/2836-site.json" download="2836-site.json" data-t="downloadJson">Download JSON</a>
+        </li>
+      </ul>
+    </nav>
+    <section id="generated-results" class="generated-section" aria-labelledby="generated-title" hidden>
+      <div class="generated-heading">
+        <div>
+          <h2 id="generated-title" data-t="generatedTitle">Generated layouts</h2>
+          <p id="generated-conditions"></p>
+        </div>
+        <p data-t="generatedHelp">Select a layout to inspect the full plan.</p>
+      </div>
+      <div id="generated-grid" class="generated-grid"></div>
+    </section>
+    <div class="workbench">
+      <form id="controls" class="controls card" novalidate>
+        <div class="card-heading"><h2 data-t="inputs">Inputs</h2>
+          <button class="text-button" id="site-file-button" type="button" data-t="openSiteJson">Open site JSON</button>
+          <input id="site-file" type="file" accept=".json,application/json" hidden>
+        </div>
+        <label class="field-label json-label" for="site-json" data-t="siteJson">Site JSON</label>
+        <textarea id="site-json" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="json-help" data-placeholder="jsonPlaceholder" placeholder="Paste the original site JSON here…"></textarea>
+        <p class="field-help" id="json-help" data-t="jsonHelp">Paste the original site JSON or open a JSON file.</p>
+        <fieldset>
+          <legend data-t="widths">Road and aisle widths</legend>
+          <div class="width-fields">
+            <label for="car-width">
+              <span class="field-label" data-t="carRoad">Berth-connected car road / aisle</span>
+              <span class="number-box"><input id="car-width" type="number" min="6" step="any" value="6" inputmode="decimal" required><span aria-hidden="true">m</span></span>
+            </label>
+            <label for="truck-width">
+              <span class="field-label" data-t="truckRoad">Truck / shared road and aisle</span>
+              <span class="number-box"><input id="truck-width" type="number" min="9" step="any" value="9" inputmode="decimal" required><span aria-hidden="true">m</span></span>
+            </label>
+          </div>
+          <p class="field-help" data-t="widthHelp">Minimum widths are 6 m for connected car routes and 9 m for truck and shared routes.</p>
+          <p class="field-help" data-t="pocketWidthHelp">Standalone car parking uses 6 m roads and aisles with a car-only gate.</p>
+        </fieldset>
+        <div class="search-setting">
+          <label class="field-label" for="search-seconds" data-t="searchTime">Search time</label>
+          <span class="number-box"><input id="search-seconds" type="number" min="15" max="300" step="1" value="142" inputmode="numeric" aria-describedby="search-time-help" required><span aria-hidden="true" data-t="secondsUnit">s</span></span>
+          <p class="field-help" id="search-time-help" data-t="searchTimeHelp">Choose 15–300 seconds for the search. Startup and drawing the layouts can add time.</p>
+        </div>
+        <div class="controls-footer">
+          <button class="primary-button" id="generate-button" type="submit">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h10v12H4zM4 7h10M8 7v8M11 11h3" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <span id="generate-label" data-t="generate">Generate layouts</span>
+          </button>
+          <p class="privacy-note">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="7" width="8" height="6.5" rx="1" fill="none" stroke="currentColor"/><path d="M6 7V5a2 2 0 0 1 4 0v2" fill="none" stroke="currentColor"/></svg>
+            <span data-t="privacy">Your JSON is processed in this browser.</span>
+          </p>
+        </div>
+      </form>
+
+      <section class="output card" aria-labelledby="output-title">
+        <div class="card-heading output-heading">
+          <div class="output-title"><h2 id="output-title" tabindex="-1" data-t="plan">Layout plan</h2><span id="run-status" class="run-status"><span id="run-status-text" data-t="ready" role="status">Ready</span><span id="run-elapsed" class="run-elapsed" role="timer" hidden></span></span></div>
+          <div class="plot-tools" aria-label="Plot actions" data-label="plotActions">
+            <button id="road-context" type="button" class="text-button" aria-pressed="false" data-t="fullRoadContext" hidden>Full road extent</button>
+            <button id="fit" type="button" class="icon-button" disabled data-title="fit" aria-label="Fit plan">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 7V3.5H7m4 0h3.5V7m0 4v3.5H11m-4 0H3.5V11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="download" type="button" class="icon-button" disabled data-title="download" aria-label="Download SVG">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M9 3v8m-3-3 3 3 3-3M3.5 12v3h11v-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="layout-description" class="layout-description" hidden></p>
+        <div class="drawing" id="drawing" aria-busy="false">
+          <svg id="plan-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="plan-title" hidden>
+            <title id="plan-title" data-t="planAlt">Generated site layout showing the building, roads, gates, and parking.</title>
+          </svg>
+          <div id="plot-empty" class="plot-empty">
+            <div class="empty-icon" aria-hidden="true">
+              <svg width="138" height="104" viewBox="0 0 138 104" fill="none">
+                <path d="m12 25 78-15 36 24-3 51-106 9L12 25Z" stroke="#f2f2f2" stroke-width="1.25" stroke-dasharray="3 4"/>
+                <path d="m30 32 58-11 24 16-2 15-78 8-2-28Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.25"/>
+                <path d="m24 76 87-10m-67 8 2 12m13-14 2 12m13-13 2 11m13-13 1 12" stroke="#00d9ff" stroke-width="1.35" stroke-linecap="round"/>
+                <path d="m112 59 9-1m-6-3 3 3-2 4" stroke="#00ff00" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h3 id="plot-message" data-t="emptyTitle">Generated layouts will appear here</h3>
+            <p id="plot-description" data-t="emptyHelp">Open a project or paste site JSON to start.</p>
+            <details id="error-details" hidden>
+              <summary data-t="details">Technical details</summary><pre id="error-detail"></pre>
+            </details>
+          </div>
+          <div id="zoom-tools" class="zoom-tools" hidden>
+            <button id="zoom-in" type="button" data-title="zoomIn" aria-label="Zoom in">+</button>
+            <button id="zoom-out" type="button" data-title="zoomOut" aria-label="Zoom out">−</button>
+          </div>
+        </div>
+        <ul class="legend" aria-label="Plan legend" data-label="legend">
+          <li><span class="swatch site"></span><span data-t="layerSite">Site boundary</span></li>
+          <li><span class="swatch developable"></span><span data-t="layerUnallocated">Unallocated envelope land</span></li>
+          <li><span class="swatch building"></span><span data-t="layerBuilding">Building</span></li>
+          <li><span class="swatch berth"></span><span data-t="layerBerth">Berth</span></li>
+          <li><span class="swatch road"></span><span data-t="layerRoad">Internal roads / aisles</span></li>
+          <li><span class="swatch external-road"></span><span data-t="layerExternalRoad">External road</span></li>
+          <li><span class="swatch parking"></span><span data-t="layerParking">Parking (C / T / T/C)</span></li>
+          <li><span class="swatch gate"></span><span data-t="layerGate">Entry / exit</span></li>
+          <li id="landscape-legend" hidden><span class="swatch green"></span><span data-t="layerGreen">Green reservation</span></li>
+          <li id="ramp-legend" hidden><span class="swatch ramp"></span><span data-t="layerRamp">Ramp</span></li>
+        </ul>
+        <dl class="metrics">
+          <div><dt data-t="cars">Car spaces</dt><dd id="metric-cars">—</dd><span id="pocket-breakdown" class="metric-limit" hidden></span></div>
+          <div><dt data-t="trucks">Truck spaces</dt><dd id="metric-trucks">—</dd></div>
+          <div><dt data-t="gates">Gates</dt><dd id="metric-gates">—</dd><span id="gate-breakdown" class="metric-limit" hidden></span></div>
+          <div><dt data-t="buildingArea">Building area</dt><dd id="metric-building">—</dd></div>
+          <div><dt data-t="berthLength">Berth length</dt><dd id="metric-berth">—</dd></div>
+          <div><dt data-t="bcr">BCR</dt><dd id="metric-bcr">—</dd><span id="limit-bcr" class="metric-limit" hidden></span></div>
+          <div><dt data-t="far">FAR</dt><dd id="metric-far">—</dd><span id="limit-far" class="metric-limit" hidden></span></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
