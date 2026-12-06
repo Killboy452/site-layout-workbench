@@ -32,6 +32,10 @@ const strings = {
     widthHelp: "Minimum widths are 6 m for connected car routes and 9 m for truck and shared routes.",
     pocketWidthHelp: "Standalone car parking uses 6 m roads and aisles with a car-only gate.",
     searchTime: "Search time",
+    searchPresets: "Search time presets",
+    searchPreset: "{seconds} s",
+    defaultSearchPreset: "{seconds} s (default)",
+    customSearchTime: "Custom time",
     secondsUnit: "s",
     searchTimeHelp: "Choose 15–300 seconds for the search. Startup and drawing the layouts can add time.",
     generate: "Generate layouts",
@@ -143,6 +147,10 @@ const strings = {
     widthHelp: "最小幅員はバース側に接続する乗用車用車路が 6 m、トラック・共用車路が 9 m です。",
     pocketWidthHelp: "独立した乗用車駐車場は車路・駐車通路を 6 m とし、乗用車専用の出入口を設けます。",
     searchTime: "探索時間",
+    searchPresets: "探索時間のプリセット",
+    searchPreset: "{seconds} 秒",
+    defaultSearchPreset: "{seconds} 秒（初期値）",
+    customSearchTime: "時間を指定",
     secondsUnit: "秒",
     searchTimeHelp: "探索時間は 15～300 秒で指定できます。初期化と図面表示には別途時間がかかる場合があります。",
     generate: "配置案を生成",
@@ -239,6 +247,7 @@ const siteFileButton = byId("site-file-button");
 const siteFile = byId("site-file");
 const contextButton = byId("road-context");
 const searchTime = byId("search-seconds");
+const searchPresets = document.querySelectorAll("[data-search-preset]");
 const widthFields = {
   "car-width": ["car_aisle_width_m", "car_road_width_m"],
   "truck-width": ["truck_aisle_width_m", "truck_road_width_m"],
@@ -338,6 +347,10 @@ function localize() {
     node.title = translate(node.dataset.title);
     node.setAttribute("aria-label", node.title);
   }
+  for (const preset of searchPresets) {
+    const label = preset.dataset.searchPreset === searchTime.defaultValue ? "defaultSearchPreset" : "searchPreset";
+    preset.textContent = translate(label).replace("{seconds}", formatNumber(Number(preset.dataset.searchPreset)));
+  }
   for (const locale of ["en", "ja"]) {
     const anchor = byId("lang-" + locale);
     if (locale === language) {
@@ -380,6 +393,11 @@ function paintStatus() {
   editor.readOnly = Boolean(activeRun);
   for (const id of Object.keys(widthFields)) byId(id).disabled = busy;
   searchTime.disabled = busy;
+  const selectedSeconds = searchTime.valueAsNumber;
+  for (const preset of searchPresets) {
+    preset.disabled = busy;
+    preset.setAttribute("aria-pressed", String(Number(preset.dataset.searchPreset) === selectedSeconds));
+  }
   if (display.title) byId("plot-message").textContent = translate(display.title);
   const message = status === "ready" && editor.value.trim() ? "inputReady" : display.message;
   if (message) byId("plot-description").textContent = translate(message);
@@ -661,6 +679,14 @@ form.addEventListener("submit", (event) => {
 editor.addEventListener("input", onChange);
 for (const id of Object.keys(widthFields)) byId(id).addEventListener("input", onChange);
 searchTime.addEventListener("input", onChange);
+for (const preset of searchPresets) {
+  preset.addEventListener("click", () => {
+    const seconds = preset.dataset.searchPreset;
+    if (preset.disabled || (searchTime.valueAsNumber === Number(seconds) && !searchTime.hasAttribute("aria-invalid"))) return;
+    searchTime.value = seconds;
+    searchTime.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+}
 siteFileButton.addEventListener("click", () => siteFile.click());
 siteFile.addEventListener("change", async () => {
   const file = siteFile.files?.[0];

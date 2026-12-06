@@ -7,8 +7,8 @@
   <meta name="description" content="Generate layouts for projects 2768, 2830, and 2836 or your own site JSON.">
   <title>Layout Lab — Site planning workbench</title>
   <link rel="icon" href="./layout-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=9">
-  <script src="./app.js?v=9" defer></script>
+  <link rel="stylesheet" href="./style.css?v=10">
+  <script src="./app.js?v=10" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -61,6 +61,19 @@
           <button class="text-button" id="site-file-button" type="button" data-t="openSiteJson">Open site JSON</button>
           <input id="site-file" type="file" accept=".json,application/json" hidden>
         </div>
+        <fieldset class="search-setting">
+          <legend data-t="searchTime">Search time</legend>
+          <div class="search-presets" role="group" aria-label="Search time presets" data-label="searchPresets">
+            <button class="text-button search-preset" type="button" data-search-preset="60" aria-pressed="false">60 s</button>
+            <button class="text-button search-preset" type="button" data-search-preset="142" aria-pressed="true">142 s (default)</button>
+            <button class="text-button search-preset" type="button" data-search-preset="240" aria-pressed="false">240 s</button>
+          </div>
+          <div class="search-custom">
+            <label class="field-label" for="search-seconds" data-t="customSearchTime">Custom time</label>
+            <span class="number-box"><input id="search-seconds" type="number" min="15" max="300" step="1" value="142" inputmode="numeric" aria-describedby="search-time-help" required><span aria-hidden="true" data-t="secondsUnit">s</span></span>
+          </div>
+          <p class="field-help" id="search-time-help" data-t="searchTimeHelp">Choose 15–300 seconds for the search. Startup and drawing the layouts can add time.</p>
+        </fieldset>
         <label class="field-label json-label" for="site-json" data-t="siteJson">Site JSON</label>
         <textarea id="site-json" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="json-help" data-placeholder="jsonPlaceholder" placeholder="Paste the original site JSON here…"></textarea>
         <p class="field-help" id="json-help" data-t="jsonHelp">Paste the original site JSON or open a JSON file.</p>
@@ -79,11 +92,6 @@
           <p class="field-help" data-t="widthHelp">Minimum widths are 6 m for connected car routes and 9 m for truck and shared routes.</p>
           <p class="field-help" data-t="pocketWidthHelp">Standalone car parking uses 6 m roads and aisles with a car-only gate.</p>
         </fieldset>
-        <div class="search-setting">
-          <label class="field-label" for="search-seconds" data-t="searchTime">Search time</label>
-          <span class="number-box"><input id="search-seconds" type="number" min="15" max="300" step="1" value="142" inputmode="numeric" aria-describedby="search-time-help" required><span aria-hidden="true" data-t="secondsUnit">s</span></span>
-          <p class="field-help" id="search-time-help" data-t="searchTimeHelp">Choose 15–300 seconds for the search. Startup and drawing the layouts can add time.</p>
-        </div>
         <div class="controls-footer">
           <button class="primary-button" id="generate-button" type="submit">
             <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h10v12H4zM4 7h10M8 7v8M11 11h3" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>

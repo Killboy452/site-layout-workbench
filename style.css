@@ -94,8 +94,13 @@ legend { border-top: 1px solid #e3eaf0; width: 100%; padding: 13px 0 9px; font-s
 .number-box { display: flex; min-height: 35px; align-items: center; }
 .number-box input { background: transparent; width: 100%; min-width: 0; outline: none; border: 0; padding: 6px 6px 6px 9px; font-size: 1rem; font-variant-numeric: tabular-nums; }
 .number-box > span { color: #536477; font-size: .875rem; padding-right: 9px; pointer-events: none; }
-.search-setting { padding: 12px 0; border-top: 1px solid #e3eaf0; }
-.search-setting .number-box { width: min(100%, 8rem); }
+.search-setting { margin: 8px 0 0; }
+.search-presets, .search-custom { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.search-preset { min-height: 36px; white-space: nowrap; }
+.search-preset[aria-pressed="true"], .search-preset[aria-pressed="true"]:hover:not(:disabled) { color: #155b56; background: #e6f3f1; border-color: #75adaa; }
+.search-custom { margin-top: 8px; gap: 8px; }
+.search-custom .field-label { margin: 0; }
+.search-custom .number-box { width: min(100%, 6.25rem); }
 .controls-footer { margin-top: auto; padding-top: 1px; }
 .primary-button { width: 100%; min-height: 43px; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 7px 10px; border: 1px solid #006a62; background: #05766a; color: #fff; border-radius: 5px; font-weight: 680; }
 .primary-button:hover:not(:disabled) { background: #025e54; }
