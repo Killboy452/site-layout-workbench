@@ -1,7 +1,7 @@
 'use strict';
 
 const runtimeUrl = new URL('./vendor/pyodide/', self.location.href);
-const engineUrl = new URL('./engine.zip?v=9', self.location.href);
+const engineUrl = new URL('./engine.zip?v=11', self.location.href);
 let runtimePromise;
 
 function report(id, stage) {

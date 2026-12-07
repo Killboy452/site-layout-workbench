@@ -7,8 +7,9 @@
   <meta name="description" content="Generate layouts for projects 2768, 2830, and 2836 or your own site JSON.">
   <title>Layout Lab — Site planning workbench</title>
   <link rel="icon" href="./layout-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=10">
-  <script src="./app.js?v=10" defer></script>
+  <link rel="stylesheet" href="./style.css?v=12">
+  <script src="./projects/catalog.js?v=12" defer></script>
+  <script src="./app.js?v=13" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -43,6 +44,10 @@
           <a class="project-link" data-project="2836" href="?lang=en&amp;project=2836"><span data-t="project">Project</span> 2836</a>
           <a class="project-json" data-download-project="2836" href="./projects/2836-site.json" download="2836-site.json" data-t="downloadJson">Download JSON</a>
         </li>
+        <li>
+          <a class="project-link" data-project="custom" href="?lang=en&amp;project=custom" data-t="customInput">Custom input</a>
+          <button class="project-json project-json-button" id="site-file-button" type="button" data-t="openSiteJson">Open site JSON</button>
+        </li>
       </ul>
     </nav>
     <section id="generated-results" class="generated-section" aria-labelledby="generated-title" hidden>
@@ -57,10 +62,8 @@
     </section>
     <div class="workbench">
       <form id="controls" class="controls card" novalidate>
-        <div class="card-heading"><h2 data-t="inputs">Inputs</h2>
-          <button class="text-button" id="site-file-button" type="button" data-t="openSiteJson">Open site JSON</button>
-          <input id="site-file" type="file" accept=".json,application/json" hidden>
-        </div>
+        <div class="card-heading"><h2 data-t="inputs">Inputs</h2></div>
+        <input id="site-file" type="file" accept=".json,application/json" hidden>
         <fieldset class="search-setting">
           <legend data-t="searchTime">Search time</legend>
           <div class="search-presets" role="group" aria-label="Search time presets" data-label="searchPresets">
@@ -90,13 +93,14 @@
             </label>
           </div>
           <p class="field-help" data-t="widthHelp">Minimum widths are 6 m for connected car routes and 9 m for truck and shared routes.</p>
-          <p class="field-help" data-t="pocketWidthHelp">Standalone car parking uses 6 m roads and aisles with a car-only gate.</p>
+          <p class="field-help" data-t="pocketWidthHelp">New berth-end parking aisles and car-only extensions use 6 m. An extension to a verified shared gate uses the truck road width.</p>
         </fieldset>
         <div class="controls-footer">
           <button class="primary-button" id="generate-button" type="submit">
             <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h10v12H4zM4 7h10M8 7v8M11 11h3" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
             <span id="generate-label" data-t="generate">Generate layouts</span>
           </button>
+          <p class="field-help local-generation" id="local-generation" hidden><a id="local-demo-link" href="http://127.0.0.1:8767/" target="_blank" rel="noopener" data-t="openLocalDemo">Open the local demo to generate layouts.</a></p>
           <p class="privacy-note">
             <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="7" width="8" height="6.5" rx="1" fill="none" stroke="currentColor"/><path d="M6 7V5a2 2 0 0 1 4 0v2" fill="none" stroke="currentColor"/></svg>
             <span data-t="privacy">Your JSON is processed in this browser.</span>

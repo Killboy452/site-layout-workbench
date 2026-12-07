@@ -10,6 +10,7 @@ const strings = {
     description: "Choose a project or paste site JSON, set the widths and search time, and generate site layouts.",
     inputs: "Inputs",
     projectsTitle: "Projects",
+    customInput: "Custom input",
     downloadJson: "Download JSON",
     projectJsonLabel: "Download project {id} JSON",
     projectLoadError: "This project could not load. Select it again to retry.",
@@ -30,7 +31,7 @@ const strings = {
     carRoad: "Berth-connected car road / aisle",
     truckRoad: "Truck / shared road and aisle",
     widthHelp: "Minimum widths are 6 m for connected car routes and 9 m for truck and shared routes.",
-    pocketWidthHelp: "Standalone car parking uses 6 m roads and aisles with a car-only gate.",
+    pocketWidthHelp: "New berth-end parking aisles and car-only extensions use 6 m. An extension to a verified shared gate uses the truck road width.",
     searchTime: "Search time",
     searchPresets: "Search time presets",
     searchPreset: "{seconds} s",
@@ -39,6 +40,8 @@ const strings = {
     secondsUnit: "s",
     searchTimeHelp: "Choose 15–300 seconds for the search. Startup and drawing the layouts can add time.",
     generate: "Generate layouts",
+    localDemo: "Generate in the local demo",
+    openLocalDemo: "Open the local demo to generate layouts.",
     generatingButton: "Generating…",
     privacy: "Your JSON is processed in this browser.",
     plan: "Layout plan",
@@ -91,6 +94,8 @@ const strings = {
     cars: "Car spaces",
     separatePocket: "Standalone parking · {cars} spaces · {width} m road",
     selectedWidths: "Selected widths {values}",
+    sharedBerthEnd: "{road} m extension to a second shared gate · {aisle} m parking aisles",
+    carBerthEnd: "{road} m car-only berth extension · {aisle} m parking aisles",
     trucks: "Truck spaces",
     gates: "Gates",
     cardCars: "cars",
@@ -125,6 +130,7 @@ const strings = {
     description: "案件を選ぶか敷地 JSON を貼り付け、幅員と探索時間を設定して配置案を生成します。",
     inputs: "入力条件",
     projectsTitle: "案件一覧",
+    customInput: "カスタム入力",
     downloadJson: "JSON を保存",
     projectJsonLabel: "案件 {id} の JSON を保存",
     projectLoadError: "案件を読み込めませんでした。もう一度選択してください。",
@@ -145,7 +151,7 @@ const strings = {
     carRoad: "バース車路につながる乗用車用車路・駐車通路",
     truckRoad: "トラック・共用車路と通路",
     widthHelp: "最小幅員はバース側に接続する乗用車用車路が 6 m、トラック・共用車路が 9 m です。",
-    pocketWidthHelp: "独立した乗用車駐車場は車路・駐車通路を 6 m とし、乗用車専用の出入口を設けます。",
+    pocketWidthHelp: "バース端部に新設する乗用車用の駐車通路・延長車路は 6 m とします。共用出入口への接続を確認できた延長車路には、トラック用の幅員を適用します。",
     searchTime: "探索時間",
     searchPresets: "探索時間のプリセット",
     searchPreset: "{seconds} 秒",
@@ -154,6 +160,8 @@ const strings = {
     secondsUnit: "秒",
     searchTimeHelp: "探索時間は 15～300 秒で指定できます。初期化と図面表示には別途時間がかかる場合があります。",
     generate: "配置案を生成",
+    localDemo: "ローカルデモで生成",
+    openLocalDemo: "配置案を生成するには、ローカルデモを開いてください。",
     generatingButton: "生成中…",
     privacy: "JSON はこのブラウザ内で処理されます。",
     plan: "配置図",
@@ -206,6 +214,8 @@ const strings = {
     cars: "乗用車台数",
     separatePocket: "独立駐車場 · {cars} 台 · 車路 {width} m",
     selectedWidths: "指定幅員 {values}",
+    sharedBerthEnd: "第2共用出入口への延長車路 {road} m · 駐車通路 {aisle} m",
+    carBerthEnd: "バース端部の乗用車専用延長車路 {road} m · 駐車通路 {aisle} m",
     trucks: "トラック台数",
     gates: "ゲート数",
     cardCars: "台（乗用車）",
@@ -242,6 +252,8 @@ const plan = byId("plan-svg");
 const projectLinks = new Map([...document.querySelectorAll("[data-project]")].map((link) => [link.dataset.project, link]));
 const defaultProject = "2830";
 const customProject = "custom";
+const fromFile = new URL(location.href).protocol === "file:";
+const localDemoLink = byId("local-demo-link");
 const generateButton = byId("generate-button");
 const siteFileButton = byId("site-file-button");
 const siteFile = byId("site-file");
@@ -263,6 +275,7 @@ const statusView = {
   "loading-packages": { title: "loadingPackages", message: "loadingHelp", badge: "loading" },
   generating: { title: "generatingTitle", message: "generatingHelp", badge: "runningStatus" },
   opening: { title: "openingInput", message: "openingInputHelp", badge: "loading" },
+  local: { title: "localDemo", message: "openLocalDemo", badge: "localDemo" },
   success: { badge: "success" },
   dirty: { badge: "dirty" },
 };
@@ -283,7 +296,7 @@ const errors = {
   SITE_FILE: { message: "siteFileError" },
 };
 
-let language = new URL(location.href).searchParams.get("lang") === "ja" ? "ja" : "en";
+let language = languageFromUrl();
 let status = "ready";
 let technicalDetail = "";
 let errorCode = "";
@@ -292,6 +305,7 @@ let runTimer = null;
 let worker = null;
 let displayedResult = null;
 let selectedProject = null;
+let customDraft = "";
 let projectRequest = null;
 let baseView = null;
 let view = null;
@@ -305,15 +319,37 @@ function translate(key) {
   return strings[language][key] ?? strings.en[key] ?? "";
 }
 
+function routeParameters(url = new URL(location.href)) {
+  const route = new URLSearchParams(url.search);
+  if (fromFile) {
+    for (const [key, value] of new URLSearchParams(url.hash.slice(1))) route.set(key, value);
+  }
+  return route;
+}
+
 function pageUrl(parameters) {
   const url = new URL(location.href);
-  for (const [key, value] of Object.entries(parameters)) url.searchParams.set(key, value);
+  const route = routeParameters(url);
+  for (const [key, value] of Object.entries(parameters)) route.set(key, value);
+  if (fromFile) url.hash = route;
+  else url.search = route;
   return url;
 }
 
+function pushRoute(parameters) {
+  const url = pageUrl(parameters);
+  if (url.href === location.href) return;
+  // A file URL can navigate to a different fragment of the same file.
+  if (fromFile) location.hash = url.hash;
+  else history.pushState({}, "", url);
+}
+
+function languageFromUrl() {
+  return routeParameters().get("lang") === "ja" ? "ja" : "en";
+}
+
 function projectFromUrl() {
-  const project = new URL(location.href).searchParams.get("project");
-  if (project === customProject) return null;
+  const project = routeParameters().get("project");
   return projectLinks.has(project) ? project : defaultProject;
 }
 
@@ -327,7 +363,13 @@ function paintProjectLinks() {
     link.setAttribute("aria-label", translate("projectJsonLabel").replace("{id}", link.dataset.downloadProject));
   }
   for (const locale of ["en", "ja"]) {
-    byId("lang-" + locale).href = pageUrl({ lang: locale }).href;
+    byId("lang-" + locale).href = pageUrl({ lang: locale, project: selectedProject || projectFromUrl() }).href;
+  }
+  if (fromFile) {
+    const url = new URL("http://127.0.0.1:8767/");
+    url.searchParams.set("lang", language);
+    url.searchParams.set("project", selectedProject || projectFromUrl());
+    localDemoLink.href = url.href;
   }
 }
 
@@ -405,7 +447,8 @@ function paintStatus() {
   details.hidden = status !== "error" || !technicalDetail;
   if (details.hidden) details.open = false;
   byId("error-detail").textContent = technicalDetail;
-  byId("json-help").textContent = translate(selectedProject && editor.value.trim() ? "projectLoaded" : "jsonHelp");
+  const projectLoaded = selectedProject && selectedProject !== customProject && editor.value.trim();
+  byId("json-help").textContent = translate(projectLoaded ? "projectLoaded" : "jsonHelp");
 }
 
 function paintElapsed() {
@@ -426,9 +469,9 @@ function cancelInputRequests() {
 
 function setCustomInput() {
   cancelInputRequests();
-  if (!selectedProject) return;
-  selectedProject = null;
-  history.pushState({}, "", pageUrl({ project: customProject }));
+  if (selectedProject === customProject) return;
+  selectedProject = customProject;
+  pushRoute({ lang: language, project: customProject });
   paintProjectLinks();
 }
 
@@ -452,6 +495,7 @@ function sourceSite(input) {
 
 function loadSiteInput(source) {
   editor.value = JSON.stringify(source, null, 2);
+  if (selectedProject === customProject) customDraft = editor.value;
   editor.removeAttribute("aria-invalid");
   resetGenerated();
   clearPlot();
@@ -459,18 +503,24 @@ function loadSiteInput(source) {
 }
 
 async function loadProject(id) {
-  if (id === selectedProject && (projectRequest || editor.value.trim())) return;
+  if (id === selectedProject && (id === customProject || projectRequest || editor.value.trim())) return;
   cancelInputRequests();
   cancelRun();
   selectedProject = id;
   paintProjectLinks();
-  editor.value = "";
+  editor.value = id === customProject ? customDraft : "";
   editor.removeAttribute("aria-invalid");
   resetGenerated();
   clearPlot();
   resetWidths();
-  if (!id) {
+  if (id === customProject) {
     setStatus("ready");
+    return;
+  }
+
+  const bundled = sourceSite(globalThis.layoutWorkBenchProjects?.[id]);
+  if (bundled) {
+    loadSiteInput(bundled);
     return;
   }
 
@@ -497,6 +547,7 @@ function onChange(event) {
   event.target.removeAttribute("aria-invalid");
   if (event.target === editor) {
     setCustomInput();
+    customDraft = editor.value;
     resetGenerated();
     clearPlot();
   }
@@ -586,7 +637,7 @@ function startRun(input, settings) {
 
 function ensureWorker() {
   if (!worker) {
-    worker = new Worker("./engine-worker.js?v=9");
+    worker = new Worker("./engine-worker.js?v=11");
     worker.addEventListener("message", handleWorker);
     worker.addEventListener("error", (event) => {
       event.preventDefault();
@@ -668,6 +719,11 @@ function handleWorker(event) {
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (activeRun || projectRequest || fileRequest) return;
+  if (fromFile) {
+    setStatus("local");
+    localDemoLink.focus();
+    return;
+  }
   const widths = readWidths();
   if (!widths) return;
   const searchSeconds = readSearchSeconds();
@@ -720,8 +776,9 @@ for (const [id, link] of projectLinks) {
   link.addEventListener("click", (event) => {
     if (!plainClick(event)) return;
     event.preventDefault();
-    if (id !== projectFromUrl()) history.pushState({}, "", link.href);
+    if (id !== projectFromUrl()) pushRoute({ lang: language, project: id });
     loadProject(id);
+    if (id === customProject) editor.focus();
   });
 }
 
@@ -731,16 +788,21 @@ for (const locale of ["en", "ja"]) {
     event.preventDefault();
     if (locale === language) return;
     language = locale;
-    history.pushState({}, "", pageUrl({ lang: locale }));
+    pushRoute({ lang: locale, project: selectedProject || projectFromUrl() });
     localize();
   });
 }
-addEventListener("popstate", () => {
-  language = new URL(location.href).searchParams.get("lang") === "ja" ? "ja" : "en";
-  localize();
+function syncRoute() {
+  const locale = languageFromUrl();
+  if (locale !== language) {
+    language = locale;
+    localize();
+  }
   const id = projectFromUrl();
   if (id !== selectedProject) loadProject(id);
-});
+}
+addEventListener("popstate", syncRoute);
+if (fromFile) addEventListener("hashchange", syncRoute);
 
 const layerStyle = {
   external_road: ["#808080", "#000000", 0.8],
@@ -1049,7 +1111,7 @@ function paintMetrics() {
   const name = selected && selected.result === displayedResult ? layoutName(selected.name) : "";
   const details = [
     project ? translate("project") + " " + project : "", name, shapeLabel(displayedResult?.shape),
-    widthSummary(displayedResult?.widths),
+    berthEndSummary(displayedResult) || widthSummary(displayedResult?.widths),
   ].filter(Boolean);
   const description = byId("layout-description");
   description.hidden = !displayedResult || !details.length;
@@ -1065,6 +1127,14 @@ function widthSummary(widths) {
   return Number.isFinite(car) && Number.isFinite(truck)
     ? translate("selectedWidths").replace("{values}", formatNumber(car, 2) + " m / " + formatNumber(truck, 2) + " m")
     : "";
+}
+
+function berthEndSummary(result) {
+  const proof = result?.berth_end_search;
+  if (!proof) return "";
+  return translate(proof.connection === "shared_gate" ? "sharedBerthEnd" : "carBerthEnd")
+    .replace("{road}", formatNumber(proof.road_width_m, 2))
+    .replace("{aisle}", formatNumber(proof.car_aisle_width_m, 2));
 }
 
 function formatNumber(value, digits = 0) {
@@ -1214,5 +1284,9 @@ byId("download").addEventListener("click", () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
+if (fromFile) {
+  byId("local-generation").hidden = false;
+  generateButton.setAttribute("aria-describedby", "local-generation");
+}
 localize();
 loadProject(projectFromUrl());

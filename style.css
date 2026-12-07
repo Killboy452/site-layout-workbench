@@ -47,13 +47,15 @@ h1 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); font-weight: 740; line-height: 1.1
 .page-intro p { margin-top: 7px; font-size: 1rem; color: var(--muted); line-height: 1.5; }
 .project-library { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px; margin-bottom: 16px; }
 .project-library h2 { font-size: 1.08rem; font-weight: 720; }
-.project-grid { display: grid; flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.project-grid { display: grid; flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; min-width: 0; margin: 0; padding: 0; list-style: none; }
 .project-grid li { display: flex; align-items: center; justify-content: space-between; gap: 0 8px; flex-wrap: wrap; min-width: 0; padding: 1px 7px; border: 1px solid var(--hairline); border-radius: 6px; }
-.project-grid a { display: inline-flex; align-items: center; min-height: 36px; white-space: nowrap; }
+.project-grid a, .project-json-button { display: inline-flex; align-items: center; min-height: 36px; white-space: nowrap; }
 .project-link { gap: 4px; color: var(--text); font-size: .9rem; font-weight: 720; text-decoration: none; border-radius: 4px; padding-inline: 4px; }
 .project-link:hover, .project-link[aria-current] { color: var(--blue); }
 .project-grid li:has(.project-link[aria-current]) { border-color: #8fbab9; background: #edf7f6; }
 .project-json { color: var(--blue); font-size: .8125rem; text-underline-offset: 3px; }
+.project-json-button { background: none; border: 0; padding: 0; text-decoration: underline; }
+.project-json-button:disabled { opacity: .65; }
 .generated-section { margin-bottom: 22px; padding: 20px; background: #0b1119; border-radius: 10px; color: #fff; }
 .generated-heading { display: flex; align-items: end; justify-content: space-between; gap: 10px 18px; margin-bottom: 16px; }
 .generated-heading h2 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); font-weight: 720; line-height: 1.25; }
@@ -106,6 +108,8 @@ legend { border-top: 1px solid #e3eaf0; width: 100%; padding: 13px 0 9px; font-s
 .primary-button:hover:not(:disabled) { background: #025e54; }
 .primary-button:disabled { opacity: .75; }
 .primary-button svg { width: 18px; height: 18px; }
+.local-generation { text-align: center; }
+.local-generation a { color: var(--blue); text-underline-offset: 3px; }
 .privacy-note { color: var(--muted); margin-top: 9px; display: flex; justify-content: center; align-items: center; gap: 5px; font-size: .75rem; line-height: 1.35; }
 .privacy-note svg { width: 14px; height: 14px; flex: none; }
 .output { display: flex; flex-direction: column; overflow: hidden; }
@@ -172,6 +176,7 @@ legend { border-top: 1px solid #e3eaf0; width: 100%; padding: 13px 0 9px; font-s
 }
 @media (max-width: 930px) {
   .header-inner, main { width: calc(100% - 40px); }
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .generated-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .workbench { gap: 12px; }
   .drawing { min-height: 355px; }
